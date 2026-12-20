@@ -17,12 +17,26 @@ const socialMediaPresentation =
     ? "/Bensouda-portfolio/projects/social-media-impact-study.pdf"
     : "/projects/social-media-impact-study.pdf";
 
+const clairityPresentation =
+  process.env.NODE_ENV === "production"
+    ? "/Bensouda-portfolio/projects/clairity-biohack-2026.pdf"
+    : "/projects/clairity-biohack-2026.pdf";
+
+
+
+
+const makerIqPresentation =
+  process.env.NODE_ENV === "production"
+    ? "/Bensouda-portfolio/projects/makeriq-hackathon-2026.pdf"
+    : "/projects/makeriq-hackathon-2026.pdf";
+
 const links = {
   email: "mailto:bensoudae@duq.edu",
   linkedin: "https://www.linkedin.com/in/elmehdibensouda/",
   github: "https://github.com/ElMehdi02",
   gtexResearch:
     "https://github.com/ElMehdi02/GTEx-gene-expression-research/blob/main/notebook/data_exploration1.ipynb",
+  clairityGithub: "https://github.com/ElMehdi02/CLAIRITY",
 };
 
 const animatedPhrases = [
@@ -46,9 +60,10 @@ const experiences = [
       "Use Pandas, NumPy, and Matplotlib to clean, organize, and visualize gene-expression data.",
       "Perform quality control and exploratory analysis to examine sequencing depth, gene expression, and sample variation.",
       "Build gene-by-tissue datasets for tissue-specific expression analysis.",
-      "Current work includes normalizing expression values and exploring tissue-specific patterns.",
+      "Normalize gene-expression values and build tissue scores to compare patterns across tissues.",
+      "Compare selected genes with random gene sets and use p-values and Z-scores to study how strong the tissue patterns are.",
     ],
-    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "RNA-seq"],
+    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "RNA-seq", "GTEx V11"],
     featured: true,
   },
   {
@@ -338,9 +353,8 @@ function AnimatedDataBackground() {
           Math.PI * 2
         );
 
-        context.fillStyle = `rgba(100,220,255,${
-          0.18 + pulse * 0.18
-        })`;
+        context.fillStyle = `rgba(100,220,255,${0.18 + pulse * 0.18
+          })`;
 
         context.fill();
       });
@@ -437,7 +451,7 @@ function HeroDataAnimation() {
 
     if (!ctx) return;
 
-    
+
     const safeCanvas = canvas;
     const context: CanvasRenderingContext2D = ctx;
 
@@ -565,19 +579,19 @@ function HeroDataAnimation() {
           const floatY =
             Math.sin(
               time * item.speed +
-                item.phase
+              item.phase
             ) * 7;
 
           const floatX =
             Math.cos(
               time * 0.25 +
-                item.phase
+              item.phase
             ) * 3;
 
-          
+
           if (
             Math.floor(time * 18) %
-              (70 + index * 3) ===
+            (70 + index * 3) ===
             0
           ) {
             item.value =
@@ -618,17 +632,17 @@ function HeroDataAnimation() {
           particle.baseY +
           Math.sin(
             time * 0.7 +
-              particle.phase
+            particle.phase
           ) *
-            8;
+          8;
 
         const pulse =
           0.5 +
           Math.sin(
             time * 1.1 +
-              particle.phase
+            particle.phase
           ) *
-            0.35;
+          0.35;
 
         context.beginPath();
 
@@ -636,15 +650,14 @@ function HeroDataAnimation() {
           particle.x,
           particle.y,
           particle.radius +
-            pulse * 0.25,
+          pulse * 0.25,
           0,
           Math.PI * 2
         );
 
         context.fillStyle =
-          `rgba(90,210,255,${
-            0.08 +
-            pulse * 0.12
+          `rgba(90,210,255,${0.08 +
+          pulse * 0.12
           })`;
 
         context.fill();
@@ -672,7 +685,7 @@ function HeroDataAnimation() {
         h
       );
 
-      
+
       for (let i = 1; i <= 3; i++) {
         context.beginPath();
 
@@ -692,7 +705,7 @@ function HeroDataAnimation() {
         context.stroke();
       }
 
-      
+
       context.beginPath();
 
       for (
@@ -704,17 +717,17 @@ function HeroDataAnimation() {
           h * 0.56 -
           Math.sin(
             px * 0.055 +
-              time * 0.7 +
-              seed
+            time * 0.7 +
+            seed
           ) *
-            h *
-            0.16 -
+          h *
+          0.16 -
           Math.cos(
             px * 0.025 +
-              time * 0.37
+            time * 0.37
           ) *
-            h *
-            0.11;
+          h *
+          0.11;
 
         if (px === 0) {
           context.moveTo(
@@ -774,12 +787,12 @@ function HeroDataAnimation() {
           h * 0.18 +
           (Math.sin(
             time * 0.65 +
-              i * 0.7
+            i * 0.7
           ) *
             0.5 +
             0.5) *
-            h *
-            0.55;
+          h *
+          0.55;
 
         const barX =
           x +
@@ -792,8 +805,8 @@ function HeroDataAnimation() {
             y + h,
             0,
             y +
-              h -
-              dynamicHeight
+            h -
+            dynamicHeight
           );
 
         gradient.addColorStop(
@@ -812,8 +825,8 @@ function HeroDataAnimation() {
         context.fillRect(
           barX,
           y +
-            h -
-            dynamicHeight,
+          h -
+          dynamicHeight,
           barWidth,
           dynamicHeight
         );
@@ -854,16 +867,16 @@ function HeroDataAnimation() {
             layer * 15 +
             Math.sin(
               relativeX * 0.014 +
-                time *
-                  (0.55 +
-                    layer * 0.12)
+              time *
+              (0.55 +
+                layer * 0.12)
             ) *
-              38 +
+            38 +
             Math.sin(
               relativeX * 0.006 +
-                time * 0.32
+              time * 0.32
             ) *
-              52;
+            52;
 
           if (x === startX) {
             context.moveTo(x, y);
@@ -950,7 +963,7 @@ function HeroDataAnimation() {
       drawFloatingNumbers();
       drawLabels();
 
-    
+
       if (width > 700) {
         drawBarChart(
           width * 0.86,
@@ -1221,19 +1234,33 @@ function ResearchWorkflow() {
       title: "Normalize",
       description:
         "Convert tissue-expression values into relative values for each gene.",
-      status: "Next Step",
+      status: "Completed",
     },
     {
       number: "05",
-      title: "Explore",
+      title: "Tissue Scores",
       description:
-        "Study tissue-specific expression patterns and compare genes across tissues.",
-      status: "Upcoming",
+        "Build tissue scores to compare gene-expression patterns across tissues.",
+      status: "Completed",
+    },
+    {
+      number: "06",
+      title: "Compare",
+      description:
+        "Compare selected genes with randomly generated gene sets.",
+      status: "Current",
+    },
+    {
+      number: "07",
+      title: "Analyze",
+      description:
+        "Use p-values and Z-scores to study how strong the tissue patterns are.",
+      status: "In Progress",
     },
   ];
 
   return (
-    <div className="relative min-h-[650px] overflow-hidden bg-[#0a0f17] p-8 md:p-10">
+    <div className="relative min-h-[780px] overflow-hidden bg-[#0a0f17] p-8 md:p-10">
       <div className="pointer-events-none absolute right-[-120px] top-[-120px] h-[350px] w-[350px] rounded-full bg-cyan-500/[0.08] blur-[120px]" />
 
       <div className="relative">
@@ -1329,15 +1356,14 @@ function ResearchWorkflow() {
                 </div>
 
                 <span
-                  className={`rounded-full border px-3 py-1 text-[10px] ${
-                    step.status ===
+                  className={`rounded-full border px-3 py-1 text-[10px] ${step.status ===
                     "Completed"
-                      ? "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300"
-                      : step.status ===
-                          "Next Step"
-                        ? "border-cyan-400/20 bg-cyan-400/[0.06] text-cyan-300"
-                        : "border-white/[0.07] text-zinc-600"
-                  }`}
+                    ? "border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-300"
+                    : step.status ===
+                      "Current"
+                      ? "border-cyan-400/20 bg-cyan-400/[0.06] text-cyan-300"
+                      : "border-amber-400/20 bg-amber-400/[0.06] text-amber-300"
+                    }`}
                 >
                   {
                     step.status
@@ -1383,11 +1409,10 @@ function ExperienceCard({
           index *
           0.08,
       }}
-      className={`relative overflow-hidden rounded-[32px] border p-8 backdrop-blur-xl md:p-10 ${
-        experience.featured
-          ? "border-cyan-400/15 bg-gradient-to-br from-cyan-400/[0.05] via-[#0d1016]/90 to-[#0d1016]/90"
-          : "border-white/[0.07] bg-[#0d1016]/80"
-      }`}
+      className={`relative overflow-hidden rounded-[32px] border p-8 backdrop-blur-xl md:p-10 ${experience.featured
+        ? "border-cyan-400/15 bg-gradient-to-br from-cyan-400/[0.05] via-[#0d1016]/90 to-[#0d1016]/90"
+        : "border-white/[0.07] bg-[#0d1016]/80"
+        }`}
     >
       <div className="relative grid gap-8 lg:grid-cols-[180px_1fr]">
         <div>
@@ -1594,9 +1619,9 @@ function SkillCard({
                 transition={{
                   delay:
                     index *
-                      0.06 +
+                    0.06 +
                     itemIndex *
-                      0.04,
+                    0.04,
                 }}
                 className="cursor-default rounded-full border border-white/[0.08] bg-black/25 px-4 py-2 text-sm text-zinc-400 transition-colors duration-300 hover:border-cyan-400/25 hover:bg-cyan-400/[0.05] hover:text-cyan-200"
               >
@@ -1670,6 +1695,13 @@ export default function Home() {
               className="transition hover:text-white"
             >
               Work
+            </a>
+
+            <a
+              href="#awards"
+              className="transition hover:text-white"
+            >
+              Awards
             </a>
 
             <a
@@ -1831,7 +1863,7 @@ export default function Home() {
               >
                 {
                   animatedPhrases[
-                    phraseIndex
+                  phraseIndex
                   ]
                 }
               </motion.span>
@@ -2078,26 +2110,35 @@ export default function Home() {
                       <p className="mt-5 leading-7 text-zinc-600">
                         The
                         project
-                        currently
-                        focuses on
-                        preparing
-                        and
+                        now
+                        includes
                         cleaning
-                        large
-                        gene-expression
-                        datasets,
-                        organizing
-                        genes
-                        across
-                        tissues,
                         and
+                        organizing
+                        gene-expression
+                        data,
+                        normalizing
+                        values,
                         building
-                        the
-                        foundation
-                        for
+                        tissue
+                        scores,
+                        and
+                        comparing
+                        selected
+                        genes
+                        with
+                        random
+                        gene
+                        sets.
+                        Current
+                        work
+                        focuses
+                        on
+                        p-values,
+                        Z-scores,
+                        and
                         tissue-specific
-                        expression
-                        analysis.
+                        patterns.
                       </p>
 
                       <div className="mt-8 flex flex-wrap gap-2">
@@ -2147,6 +2188,210 @@ export default function Home() {
                   </div>
 
                   <ResearchWorkflow />
+                </div>
+              </motion.article>
+
+              {/* CLAIRITY */}
+
+              <motion.article
+                initial={{
+                  opacity: 0,
+                  y: 70,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                className="overflow-hidden rounded-[36px] border border-white/[0.08] bg-[#0d1016]/85"
+              >
+                <div className="grid lg:grid-cols-2">
+                  <div className="relative min-h-[650px] overflow-hidden bg-black">
+                    <iframe
+                      src={`${clairityPresentation}#toolbar=0&navpanes=0&scrollbar=1`}
+                      title="CLAIRITY BioHack 2026 Presentation"
+                      className="h-[650px] w-full border-0 bg-black"
+                    />
+
+                    <div className="pointer-events-none absolute left-5 top-5 rounded-full border border-white/10 bg-black/75 px-4 py-2 text-xs text-zinc-300">
+                      Scroll through the presentation
+                    </div>
+
+                    <div className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-amber-300/20 bg-black/80 px-4 py-2 text-xs font-semibold text-amber-200 backdrop-blur-lg">
+                      1st Place · Best Pitch
+                    </div>
+                  </div>
+
+                  <div className="flex min-h-[650px] flex-col justify-between p-9 md:p-14">
+                    <div>
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="text-sm text-cyan-400">
+                          BioHack 2026
+                        </p>
+
+                        <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1 text-xs text-emerald-300">
+                          Completed
+                        </span>
+                      </div>
+
+                      <h3 className="mt-8 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
+                        CLAIRITY
+                      </h3>
+
+                      <p className="mt-7 text-lg leading-8 text-zinc-500">
+                        Worked with a six-person interdisciplinary team on
+                        CLAIRITY, a continuous seal monitoring concept for
+                        ventilated patients designed to help detect cuff-seal
+                        problems and microaspiration risk earlier.
+                      </p>
+
+                      <p className="mt-5 leading-7 text-zinc-600">
+                        I worked on the data science and machine-learning part of
+                        the project using ventilator recordings and simulated
+                        sensor measurements. Our hybrid dataset included 20,000
+                        experimental samples, and the hybrid model reached 76.24%
+                        accuracy.
+                      </p>
+
+                      <div className="mt-8 flex flex-wrap gap-2">
+                        {[
+                          "Python",
+                          "Machine Learning",
+                          "Random Forest",
+                          "XGBoost",
+                          "Streamlit",
+                          "Data Visualization",
+                        ].map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-white/[0.08] px-4 py-2 text-sm text-zinc-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-12 flex flex-wrap gap-3">
+                      <a
+                        href={links.clairityGithub}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-cyan-300"
+                      >
+                        <span>View GitHub</span>
+                        <GitHubIcon />
+                      </a>
+
+                      <a
+                        href={clairityPresentation}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] px-6 py-3 text-sm text-white transition hover:bg-white/10"
+                      >
+                        <span>View Presentation</span>
+                        <ArrowIcon />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+
+              {/* MAKERIQ */}
+
+              <motion.article
+                initial={{
+                  opacity: 0,
+                  y: 70,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                className="overflow-hidden rounded-[36px] border border-white/[0.08] bg-[#0d1016]/85"
+              >
+                <div className="grid lg:grid-cols-2">
+                  <div className="flex min-h-[650px] flex-col justify-between p-9 md:p-14">
+                    <div>
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="text-sm text-cyan-400">
+                          Hackathon Project
+                        </p>
+
+                        <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1 text-xs text-emerald-300">
+                          Completed
+                        </span>
+                      </div>
+
+                      <h3 className="mt-8 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
+                        MakerIQ
+                      </h3>
+
+                      <p className="mt-7 text-lg leading-8 text-zinc-500">
+                        Worked on a digital marketing and analytics project
+                        designed to help makers manage campaigns and understand
+                        their performance across different platforms.
+                      </p>
+
+                      <p className="mt-5 leading-7 text-zinc-600">
+                        I helped with data collection, dashboards, insights, and
+                        organizing marketing performance information across
+                        social media, email, websites, and campaign sources.
+                      </p>
+
+                      <div className="mt-8 flex flex-wrap gap-2">
+                        {[
+                          "Next.js",
+                          "Analytics",
+                          "Power BI",
+                          "Supabase",
+                          "Databricks",
+                          "Data Visualization",
+                        ].map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-white/[0.08] px-4 py-2 text-sm text-zinc-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-12 flex flex-wrap gap-3">
+
+
+                      <a
+                        href={makerIqPresentation}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] px-6 py-3 text-sm text-white transition hover:bg-white/10"
+                      >
+                        <span>View Presentation</span>
+                        <ArrowIcon />
+                      </a>
+                    </div>
+                  </div>
+
+
+
+
+                  <div className="relative min-h-[650px] overflow-hidden bg-black">
+                    <iframe
+                      src={`${makerIqPresentation}#toolbar=0&navpanes=0&scrollbar=1`}
+                      title="MakerIQ Hackathon Presentation"
+                      className="h-[650px] w-full border-0 bg-black"
+                    />
+
+                    <div className="pointer-events-none absolute left-5 top-5 rounded-full border border-white/10 bg-black/75 px-4 py-2 text-xs text-zinc-300">
+                      Scroll through the presentation
+                    </div>
+                  </div>
                 </div>
               </motion.article>
 
@@ -2283,6 +2528,184 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* =================================================
+            AWARDS
+        ================================================= */}
+
+        
+          <section id="awards"
+          className="px-6 py-36 lg:px-8"
+        >
+          <div className="mx-auto max-w-7xl">
+            <SectionLabel>
+              Awards & Achievements
+            </SectionLabel>
+
+            <h2 className="max-w-5xl text-5xl font-semibold tracking-[-0.05em] md:text-7xl">
+              Recognition for
+
+              <span className="block text-zinc-600">
+                work that made an impact.
+              </span>
+            </h2>
+
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-500">
+              Awards earned through teamwork, problem solving,
+              technical work, and presenting ideas clearly.
+            </p>
+
+            <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">
+
+              {/* TEAM PICTURE - LEFT SIDE */}
+
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  x: -40,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                transition={{
+                  duration: 0.7,
+                }}
+                className="group relative min-h-[450px] overflow-hidden rounded-[32px] border border-white/10 bg-[#0d1016]"
+              >
+                <img
+                  src={`${basePath}/images/biohack-team.webp`}
+                  alt="CLAIRITY team at BioHack 2026"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+
+                <div className="absolute inset-x-0 bottom-0 p-8 md:p-10">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">
+                    BioHack 2026
+                  </p>
+
+                  <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-white">
+                    The CLAIRITY Team
+                  </h3>
+
+                  <p className="mt-2 text-sm text-zinc-300">
+                    Pittsburgh, Pennsylvania
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* AWARD CARDS - RIGHT SIDE */}
+
+              <div className="grid gap-6">
+
+                {/* FIRST PLACE */}
+
+                <motion.article
+                  initial={{
+                    opacity: 0,
+                    y: 40,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  whileHover={{
+                    y: -6,
+                  }}
+                  className="relative overflow-hidden rounded-[32px] border border-amber-300/15 bg-gradient-to-br from-amber-300/[0.06] via-[#0d1016]/90 to-[#0d1016]/90 p-8 md:p-10"
+                >
+                  <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-amber-300/[0.08] blur-[90px]" />
+
+                  <div className="relative">
+                    <div className="flex items-start justify-between gap-5">
+                      <span className="font-mono text-xs text-amber-300">
+                        01
+                      </span>
+
+                      <span className="rounded-full border border-amber-300/20 bg-amber-300/[0.06] px-3 py-1 text-xs text-amber-200">
+                        BioHack 2026
+                      </span>
+                    </div>
+
+                    <p className="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-amber-300">
+                      1st Place
+                    </p>
+
+                    <h3 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white">
+                      CLAIRITY
+                    </h3>
+
+                    <p className="mt-5 max-w-lg leading-7 text-zinc-500">
+                      Recognized for the team&apos;s early-warning prototype
+                      and machine-learning approach during BioHack 2026.
+                    </p>
+                  </div>
+                </motion.article>
+
+                {/* BEST PITCH */}
+
+                <motion.article
+                  initial={{
+                    opacity: 0,
+                    y: 40,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  transition={{
+                    delay: 0.08,
+                  }}
+                  whileHover={{
+                    y: -6,
+                  }}
+                  className="relative overflow-hidden rounded-[32px] border border-cyan-400/15 bg-gradient-to-br from-cyan-400/[0.05] via-[#0d1016]/90 to-[#0d1016]/90 p-8 md:p-10"
+                >
+                  <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-cyan-400/[0.08] blur-[90px]" />
+
+                  <div className="relative">
+                    <div className="flex items-start justify-between gap-5">
+                      <span className="font-mono text-xs text-cyan-300">
+                        02
+                      </span>
+
+                      <span className="rounded-full border border-cyan-400/20 bg-cyan-400/[0.06] px-3 py-1 text-xs text-cyan-200">
+                        BioHack 2026
+                      </span>
+                    </div>
+
+                    <p className="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">
+                      Best Pitch
+                    </p>
+
+                    <h3 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white">
+                      CLAIRITY
+                    </h3>
+
+                    <p className="mt-5 max-w-lg leading-7 text-zinc-500">
+                      Recognized for clearly presenting the problem,
+                      solution, technical approach, and value of the project.
+                    </p>
+                  </div>
+                </motion.article>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+
 
         {/* =================================================
             EXPERIENCE
